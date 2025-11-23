@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        input[type="number"] {
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: calc(100% - 22px);
+        }
+        button {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #4cae4c;
+        }
+        #feedback {
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            min-height: 20px;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Guess the Number!</h1>
+        <p>A random number between 1 and 100...</p>
+        <p>Enter your guess:</p>
+        
+        <input type="number" id="guessInput" min="1" max="100">
+        <button onclick="checkGuess()">Submit Guess</button>
+        
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        const randomNumber = Math.floor(Math.random() * 100) + 1;
+        let guesses = 0;
+
+        function checkGuess() {
+            const guessInput = document.getElementById('guessInput');
+            const feedback = document.getElementById('feedback');
+            
+            const userGuess = Number(guessInput.value);
+
+            if (userGuess === "" || isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                feedback.textContent = "Please enter a valid number between 1 and 100.";
+                feedback.className = "incorrect";
+                return;
+            }
+
+            guesses++;
+
+            if (userGuess === randomNumber) {
+                feedback.textContent = `🎉 Congratulations! You guessed the number ${randomNumber} in ${guesses} attempts!`;
+                feedback.className = "correct";
+                guessInput.disabled = true;
+                document.querySelector('button').disabled = true;
+            } else if (userGuess < randomNumber) {
+                feedback.textContent = "Too low! Try again.";
+                feedback.className = "incorrect";
+            } else {
+                feedback.textContent = "Too high! Try again.";
+                feedback.className = "incorrect";
+            }
+
+            guessInput.value = '';
+            guessInput.focus();
+        }
+    </script>
+
+</body>
+</html>
